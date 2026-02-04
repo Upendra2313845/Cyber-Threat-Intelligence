@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cyber Threat Intelligence Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>Cyber Threat Intelligence Dashboard</h1>
+
+<h2>Vulnerabilities</h2>
+
+<select id="productFilter">
+  <option value="">All</option>
+  <option value="windows">Windows</option>
+  <option value="linux">Linux</option>
+  <option value="android">Android</option>
+  <option value="chrome">Chrome</option>
+</select>
+
+<table border="1" width="100%">
+  <thead>
+    <tr>
+      <th>CVE ID</th>
+      <th>Severity</th>
+      <th>CVSS</th>
+      <th>Published</th>
+    </tr>
+  </thead>
+  <tbody id="vulnTable"></tbody>
+</table>
+
+
+<h3>Total Vulnerabilities: <span id="total"></span></h3>
+
+<canvas id="riskChart" width="400" height="400"></canvas>
+
+<h2>Latest Alerts</h2>
+<ul id="alerts"></ul>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>
