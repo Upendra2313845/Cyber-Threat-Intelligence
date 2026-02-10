@@ -1,43 +1,153 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Cyber Threat Intelligence Dashboard</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="UTF-8">
+  <title>Cyber Threat Intelligence Dashboard</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-<h1>Cyber Threat Intelligence Dashboard</h1>
+<!-- 🔐 AUTH CHECK (PROTECT DASHBOARD) -->
+<script>
+fetch("http://127.0.0.1:5000/api/me", { credentials: "include" })
+  .then(res => {
+    if (!res.ok) {
+      window.location.href = "login.html";
+    }
+  });
+</script>
 
-<h2>Vulnerabilities</h2>
+<div class="layout">
 
-<select id="productFilter">
-  <option value="">All</option>
-  <option value="windows">Windows</option>
-  <option value="linux">Linux</option>
-  <option value="android">Android</option>
-  <option value="chrome">Chrome</option>
-</select>
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <h2 class="logo">Cyber - Threat Intelligence</h2>
+    <ul class="menu">
+      <li class="active" data-target="dashboard">Dashboard</li>
+      <li data-target="vulnerabilities">Vulnerabilities</li>
+      <li data-target="alertsSection">Alerts</li>
+      <li data-target="statistics">Stats</li>
+    </ul>
+  </aside>
 
-<table border="1" width="100%">
-  <thead>
-    <tr>
-      <th>CVE ID</th>
-      <th>Severity</th>
-      <th>CVSS</th>
-      <th>Published</th>
-    </tr>
-  </thead>
-  <tbody id="vulnTable"></tbody>
-</table>
+  <!-- ================= MAIN ================= -->
+  <main class="main">
 
+    <!-- ================= TOP BAR ================= -->
+    <div class="topbar">
+      <input type="text" id="searchInput" placeholder="Search CVE ID...">
+      <div class="icons">🔔 ⚙️ 👤</div>
+    </div>
 
-<h3>Total Vulnerabilities: <span id="total"></span></h3>
+    <!-- ================= DASHBOARD ================= -->
+    <section id="dashboard" class="section active">
+      <h1>Cyber Threat Intelligence Dashboard</h1>
 
-<canvas id="riskChart" width="400" height="400"></canvas>
+      <!-- KPI CARDS -->
+      <div class="card-container">
+        <div class="card">
+          <h3>Total CVEs</h3>
+          <p id="total">0</p>
+        </div>
+        <div class="card high">
+          <h3>High</h3>
+          <p id="highCount">0</p>
+        </div>
+        <div class="card medium">
+          <h3>Medium</h3>
+          <p id="mediumCount">0</p>
+        </div>
+        <div class="card low">
+          <h3>Low</h3>
+          <p id="lowCount">0</p>
+        </div>
+      </div>
 
-<h2>Latest Alerts</h2>
-<ul id="alerts"></ul>
+      <!-- RISK + PRODUCT DISTRIBUTION -->
+      <div class="card chart-card">
+        <h3>Risk & Product Distribution</h3>
 
+        <div class="risk-flex">
+          <!-- Risk Pie -->
+          <div class="chart-wrapper">
+            <canvas id="riskChart"></canvas>
+          </div>
+
+          <!-- Product Bar -->
+          <div class="chart-wrapper">
+            <canvas id="productChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VULNERABILITIES ================= -->
+    <section id="vulnerabilities" class="section">
+      <h2>Vulnerabilities</h2>
+
+      <select id="productFilter">
+        <option value="">All Products</option>
+        <option value="windows">Windows</option>
+        <option value="linux">Linux</option>
+        <option value="android">Android</option>
+        <option value="chrome">Chrome</option>
+      </select>
+
+      <div class="card table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>CVE ID</th>
+              <th>Severity</th>
+              <th>CVSS</th>
+              <th>Published</th>
+            </tr>
+          </thead>
+          <tbody id="vulnTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= ALERTS ================= -->
+    <section id="alertsSection" class="section">
+      <h2>Latest Alerts</h2>
+      <div class="card">
+        <ul id="alerts"></ul>
+      </div>
+    </section>
+
+    <!-- ================= STATISTICS ================= -->
+    <section id="statistics" class="section">
+      <h2>Threat Trends & Patterns</h2>
+
+      <div class="chart-box">
+        <h3>High-Risk CVE Trend (Last 30 Days)</h3>
+        <canvas id="highRiskTrend"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h3>Total CVE Trend (Month-wise)</h3>
+        <canvas id="totalCveTrend"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h3>Alerts Trend (Day-wise)</h3>
+        <canvas id="alertsTrend"></canvas>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <p>© 2026 Upendra Singh · Cyber Threat Intelligence Dashboard</p>
+</footer>
+
+<!-- ================= JS ================= -->
 <script src="js/dashboard.js"></script>
+
 </body>
 </html>

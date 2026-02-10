@@ -4,5 +4,6 @@ from config import MONGO_URI, DB_NAME
 client = MongoClient(MONGO_URI)
 db = client[DB_NAME]
 
-vuln_collection = db.vulnerabilities
-alert_collection = db.alerts
+# ✅ FINAL collection names (single source of truth)
+vulnerabilities_col = db["vulnerabilities"]
+alerts_col = db["alerts"]
